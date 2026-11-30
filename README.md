@@ -26,4 +26,4 @@ APP_USER=local uvicorn main:app --reload
 
 ## On the course VM
 
-Every push to `main` runs `.github/workflows/deploy.yml` (you write it in the lab). The workflow connects to the VM over SSH and runs `sudo deploy-app`, which fetches `main` of this repository, builds the `Dockerfile` and starts the container. The app is then served at `http://<VM IP>/<your username>/`.
+Every push to `main` runs `.github/workflows/deploy.yml` (you write it in the lab). The workflow connects to the VM over SSH and runs `sudo deploy-app`, which fetches `main` of this repository, builds the `Dockerfile` and starts the container. The app is then served at `https://<VM IP>.nip.io/<your username>/`.
