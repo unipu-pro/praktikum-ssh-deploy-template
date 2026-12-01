@@ -1,7 +1,8 @@
 # Locally: `docker compose up --build`, then open http://localhost:8000
 # On the course VM `sudo deploy-app` uses this file too, merged with the instructor's override
 # /etc/deploy/compose.override.yaml: container name app-<user>, APP_USER=<user>, network web,
-# no published ports (Caddy serves the app at https://<VM IP>.nip.io/<user>/).
+# no published ports (Caddy serves the app at https://<VM IP>.nip.io/<user>/) and /data is
+# your ~/data on the VM instead of the named volume data.
 services:
   app:
     build:
@@ -10,3 +11,8 @@ services:
       APP_USER: ${APP_USER:-local}
     ports:
       - "8000:8000"
+    volumes:
+      - data:/data
+
+volumes:
+  data:

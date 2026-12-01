@@ -7,10 +7,13 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py .
+COPY main.py storage.py ./
 
 # Never run the app as root inside the container.
-RUN adduser -D -H app
+# /data holds the text files (see storage.py); locally a named volume, on the VM ~/data.
+RUN adduser -D -H app \
+    && mkdir /data \
+    && chown app /data
 USER app
 
 EXPOSE 8000
